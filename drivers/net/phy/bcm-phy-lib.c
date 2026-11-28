@@ -664,7 +664,7 @@ struct __bcm_phy_regs {
 
 /* Load values from an array of registers and then restores those registers back to 0 */
 static int _bcm_phy_load_values(struct phy_device *phydev,
-				struct __bcm_phy_regs *regs,
+				const struct __bcm_phy_regs *regs,
 				size_t num_regs,
 				u16 page_num)
 {
@@ -679,7 +679,7 @@ static int _bcm_phy_load_values(struct phy_device *phydev,
 			return ret;
 	}
 
-	/* Specificy the number of E* registers to write and the page number */
+	/* Specify the number of E* registers to write and the page number */
 	ret = __bcm_phy_write_exp(phydev, MII_BCM54XX_EXP_SEL_ER + 0xef,
 				  page_num << 14 | GENMASK(num_regs - 1, 0));
 	if (ret < 0)
@@ -713,7 +713,7 @@ static int _bcm_phy_load_values(struct phy_device *phydev,
  */
 static int __bcm_phy_cable_test_init(struct phy_device *phydev)
 {
-	struct __bcm_phy_regs init_regs[] = {
+	static const struct __bcm_phy_regs init_regs[] = {
 		{ 0xc7, 0xA01A },
 		{ 0xc8, 0x0300 },
 		{ 0xc9, 0x00EF },
@@ -722,7 +722,7 @@ static int __bcm_phy_cable_test_init(struct phy_device *phydev)
 		{ 0xce, 0x4000 },
 		{ 0xcf, 0x3000 },
 	};
-	struct __bcm_phy_regs page1_init_regs[] = {
+	static const struct __bcm_phy_regs page1_init_regs[] = {
 		/* Page 1 */
 		{ 0xe0, 0x0119 },
 		{ 0xe1, 0x0202 },
@@ -733,13 +733,13 @@ static int __bcm_phy_cable_test_init(struct phy_device *phydev)
 		{ 0xe6, 0x1000 },
 		{ 0xe7, 0xAA00 },
 	};
-	struct __bcm_phy_regs page2_init_regs[] = {
+	static const struct __bcm_phy_regs page2_init_regs[] = {
 		/* page 2 */
 		{ 0xe0, 0x0B00 },
 		{ 0xe1, 0x313D },
 		{ 0xe2, 0x007C },
 	};
-	struct __bcm_phy_regs page0_init_regs[] = {
+	static const struct __bcm_phy_regs page0_init_regs[] = {
 		/* page 0 */
 		{ 0xe0, 0x0001 },
 		{ 0xe1, 0x0540 },
