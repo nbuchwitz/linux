@@ -908,7 +908,7 @@ static int bcm7xxx_28nm_probe(struct phy_device *phydev)
 	.phy_id_mask	= 0xfffffff0,					\
 	.name		= _name,					\
 	/* PHY_BASIC_FEATURES */					\
-	.flags		= PHY_IS_INTERNAL | 				\
+	.flags		= PHY_IS_INTERNAL |				\
 			  PHY_POLL_CABLE_TEST,				\
 	.get_sset_count	= bcm_phy_get_sset_count,			\
 	.get_strings	= bcm_phy_get_strings,				\
